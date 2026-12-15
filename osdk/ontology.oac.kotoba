@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-949
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.civicmembershipcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-949")
+  (:iri-base "https://itonami.cloud/ns/civic-membership-coordination#")
+
+  (class :civic-membership-coordination/MembershipOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:civic-membership-coordination/DomainGovernedArtifact])
+    (:primary-key :civic-membership-coordination/entityId)
+    (:required [:civic-membership-coordination/entityId :civic-membership-coordination/organizationName :civic-membership-coordination/registrationDate :civic-membership-coordination/memberCount :civic-membership-coordination/activeStatus])
+    (:invariant "Every proposal must pass all three governor checks before acceptance; any check failure results in permanent rejection.")
+    (:meaning "Invariant enforcement layer that permanently validates all proposals against member/record verification, effect requirement (:propose only),"))
+
+  (class :civic-membership-coordination/CoordinationEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:civic-membership-coordination/DomainGovernedArtifact])
+    (:primary-key :civic-membership-coordination/entityId)
+    (:required [:civic-membership-coordination/entityId :civic-membership-coordination/eventTitle :civic-membership-coordination/scheduledDate :civic-membership-coordination/venueDescription :civic-membership-coordination/expectedAttendance :civic-membership-coordination/logisticsConfirmed])
+    (:invariant "No action may produce a committed state change without explicit human review and approval.")
+    (:meaning "Constraint ensuring all actor effects are proposals (:propose) and never auto-commits without human escalation."))
+
+  (class :civic-membership-coordination/DuesLogisticsRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:civic-membership-coordination/DomainGovernedArtifact])
+    (:primary-key :civic-membership-coordination/entityId)
+    (:required [:civic-membership-coordination/entityId :civic-membership-coordination/reminderSent :civic-membership-coordination/reminderDate :civic-membership-coordination/reconciliationStatus :civic-membership-coordination/lastUpdated])
+    (:invariant "Proposals referencing excluded topics are permanently rejected regardless of other check outcomes.")
+    (:meaning "Permanent filter that rejects any proposal touching excluded topics: membership eligibility, expulsion, religious doctrine, political positi"))
+
+  (class :civic-membership-coordination/SupplyCoordinationItem
+    (:extends [:kotoba/Resource])
+    (:implements [:civic-membership-coordination/DomainGovernedArtifact])
+    (:primary-key :civic-membership-coordination/entityId)
+    (:required [:civic-membership-coordination/entityId :civic-membership-coordination/itemName :civic-membership-coordination/quantityNeeded :civic-membership-coordination/procurementStatus :civic-membership-coordination/requestDate])
+    (:invariant "No proposal may proceed if the target record does not exist or is not verified.")
+    (:meaning "Pre-condition check ensuring all proposal targets exist and are verified in the store before processing."))
+
+  (class :civic-membership-coordination/ShiftProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:civic-membership-coordination/DomainGovernedArtifact])
+    (:primary-key :civic-membership-coordination/entityId)
+    (:required [:civic-membership-coordination/entityId :civic-membership-coordination/proposedDate :civic-membership-coordination/shiftStart :civic-membership-coordination/shiftEnd :civic-membership-coordination/proposalStatus :civic-membership-coordination/submittedBy])
+    (:invariant "Every action and governor check result must be recorded in the audit ledger; entries are append-only and tamper-evident.")
+    (:meaning "Immutable audit record capturing every proposal, governor check outcome, and human review decision for administrative transparency."))
+
+  (class :civic-membership-coordination/SafetyEscalation
+    (:extends [:kotoba/Resource])
+    (:implements [:civic-membership-coordination/DomainGovernedArtifact])
+    (:primary-key :civic-membership-coordination/entityId)
+    (:required [:civic-membership-coordination/entityId :civic-membership-coordination/concernDescription :civic-membership-coordination/reportedDate :civic-membership-coordination/escalationLevel :civic-membership-coordination/humanReviewed])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An escalation record for safety or conduct concerns that must be routed to human review. Never auto-resolved."))
+
+  (relation :civic-membership-coordination/organizationEvents
+    (:from :civic-membership-coordination/MembershipOrganization)
+    (:to :civic-membership-coordination/CoordinationEvent)
+    (:foreign-key :civic-membership-coordination/entityId))
+
+  (relation :civic-membership-coordination/organizationDuesRecords
+    (:from :civic-membership-coordination/MembershipOrganization)
+    (:to :civic-membership-coordination/DuesLogisticsRecord)
+    (:foreign-key :civic-membership-coordination/entityId))
+
+  (relation :civic-membership-coordination/eventSupplyItems
+    (:from :civic-membership-coordination/CoordinationEvent)
+    (:to :civic-membership-coordination/SupplyCoordinationItem)
+    (:foreign-key :civic-membership-coordination/entityId))
+
+  (relation :civic-membership-coordination/organizationShiftProposals
+    (:from :civic-membership-coordination/MembershipOrganization)
+    (:to :civic-membership-coordination/ShiftProposal)
+    (:foreign-key :civic-membership-coordination/entityId))
+
+  (relation :civic-membership-coordination/eventSafetyEscalations
+    (:from :civic-membership-coordination/CoordinationEvent)
+    (:to :civic-membership-coordination/SafetyEscalation)
+    (:foreign-key :civic-membership-coordination/entityId))
+
+  (action :civic-membership-coordination/schedule-coordination-event
+    (:target :civic-membership-coordination/CoordinationEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new event or meeting scheduling record for a civic membership organization, subject to governor member/record verification and scope exclusion checks."))
+
+  (action :civic-membership-coordination/send-dues-reminder
+    (:target :civic-membership-coordination/DuesLogisticsRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a dues logistics record as having a reminder sent. Proposes only — does not alter financial amounts or waivers."))
+
+  (action :civic-membership-coordination/submit-shift-proposal
+    (:target :civic-membership-coordination/ShiftProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a non-binding staff shift scheduling proposal. All proposals are subject to the three permanent governor hard checks and are never auto-committed."))
+
+  (action :civic-membership-coordination/escalate-safety-concern
+    (:target :civic-membership-coordination/SafetyEscalation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a safety or conduct escalation record that is permanently routed to human review. Cannot be auto-resolved by the actor."))
+
+  (action :civic-membership-coordination/request-supply-item
+    (:target :civic-membership-coordination/SupplyCoordinationItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a non-content consumable supply coordination request linked to an event, with procurement status tracking."))
+
+)

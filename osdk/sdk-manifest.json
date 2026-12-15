@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-949-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic949",
+  "ontologySha256": "59aec3d1a8326ba45b606360e762e73909b49bcfbce220a178e3bc15945bd9d8",
+  "ontologyMetadataSha256": "91d9b1a7f126b02f867a69688447535adab94625e1a355ba31835a4c50a8c3b2",
+  "sdkTreeSha256": "1a58eadeba1555fe75426da6104fa0b48c8f2bdc840c1a13ff3e61deed36fa5b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4e155253856853a39a6b4219abc1bbffcd8f07be80aaa526eda9d00c4d410dc9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4fef1c727cb2a5ea487a2ac39b961f68086bb12352a6f0d42651723e32e61286"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1fdb4e788c4f8fa257a8df3b3327aa3aa388e0755cb345b5859679ef9ba0428e"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateSafetyConcern.ts",
+      "sha256": "031f67dde9e1ba545804fee84db05ef00e11531b9de9fbd69bd5589352da7058"
+    },
+    {
+      "path": "sdk/ontology/actions/requestSupplyItem.ts",
+      "sha256": "b41f911ce9938d5768d795ede7211fddb0d0c1daa5789ca2da430188be8fdf4d"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleCoordinationEvent.ts",
+      "sha256": "4db849fca6ef8ce7fb3b323dd0bfd84a32255ca27e507b99401ec6ca77715885"
+    },
+    {
+      "path": "sdk/ontology/actions/sendDuesReminder.ts",
+      "sha256": "fd3769072b0c419ff2dca813b26f5cb38e8e00ae3ab5f65d0fd8b55fb6459a97"
+    },
+    {
+      "path": "sdk/ontology/actions/submitShiftProposal.ts",
+      "sha256": "7cf93f4f553f6dfe25c94e0f52ee1f54e27a2408da022e002bc6f0a378d1a9ee"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "637b09406949796af20aa8c2bd11f9960f42cc401fb70f3ef66bad9a1aedf1bf"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3c34923b9b111fb4a9b12ec964be894218142629ee917d5fef4a18f4098c9921"
+    },
+    {
+      "path": "sdk/ontology/objects/CoordinationEvent.ts",
+      "sha256": "1d090d827334740c7a02918f8710adecd20a2cf97852de06a43ab60c52c301bd"
+    },
+    {
+      "path": "sdk/ontology/objects/DuesLogisticsRecord.ts",
+      "sha256": "557436ea30276082b607d30de02b0f8fc40bfb3801ac83973e484d313867ccb8"
+    },
+    {
+      "path": "sdk/ontology/objects/MembershipOrganization.ts",
+      "sha256": "1a9eaf7a45446936d969500486da57074822407a4af49eeb179ec1ec1c8fd018"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyEscalation.ts",
+      "sha256": "9399a43d6da39365d55cb253e11a0b295f587f4cb2d35cf64aae8e92de439d7c"
+    },
+    {
+      "path": "sdk/ontology/objects/ShiftProposal.ts",
+      "sha256": "41b378c627eb4a8844eedb09473a9ee9b469750e26b666aa5455d19679fdfb77"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyCoordinationItem.ts",
+      "sha256": "6ccc45450d87e6750fce3bf09d0e33f4a70420299d9857f731690f7e8acfbf1c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
