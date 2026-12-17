@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoordinationEvent } from './CoordinationEvent.js';
-import type { DuesLogisticsRecord } from './DuesLogisticsRecord.js';
-import type { ShiftProposal } from './ShiftProposal.js';
+import type { Isic949SchemeEntry } from './Isic949SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MembershipOrganization {
+export namespace Isic949Receipt {
   export type PropertyKeys =
-    | 'activeStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'memberCount'
-    | 'organizationName'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly duesRecords: DuesLogisticsRecord.ObjectSet;
-    readonly events: CoordinationEvent.ObjectSet;
-    readonly shiftProposals: ShiftProposal.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic949SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace MembershipOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,21 +70,39 @@ export namespace MembershipOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrganizationName'
+     *   display name: 'ReceiptId'
      */
-    readonly organizationName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,38 +115,44 @@ export namespace MembershipOrganization {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MembershipOrganization, MembershipOrganization.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic949Receipt, Isic949Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MembershipOrganization.Props = keyof MembershipOrganization.Props,
-  > = $Osdk.Instance<MembershipOrganization, OPTIONS, K>;
+    K extends keyof Isic949Receipt.Props = keyof Isic949Receipt.Props,
+  > = $Osdk.Instance<Isic949Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MembershipOrganization.Props = keyof MembershipOrganization.Props,
+    K extends keyof Isic949Receipt.Props = keyof Isic949Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MembershipOrganization extends $ObjectTypeDefinition {
+export interface Isic949Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MembershipOrganization';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic949Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MembershipOrganization.ObjectSet;
-    props: MembershipOrganization.Props;
-    linksType: MembershipOrganization.Links;
-    strictProps: MembershipOrganization.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MembershipOrganization';
-    description: 'A registered civic membership organization (community group, civic association, or similar membership-based body) tracked in the coordination store.';
-    displayName: 'Civic Membership Organization';
+    objectSet: Isic949Receipt.ObjectSet;
+    props: Isic949Receipt.Props;
+    linksType: Isic949Receipt.Links;
+    strictProps: Isic949Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic949Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-949.';
+    displayName: 'ISIC-949 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,26 +160,24 @@ export interface MembershipOrganization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      duesRecords: $ObjectMetadata.Link<DuesLogisticsRecord, true>;
-      events: $ObjectMetadata.Link<CoordinationEvent, true>;
-      shiftProposals: $ObjectMetadata.Link<ShiftProposal, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic949SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,12 +193,6 @@ export interface MembershipOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,21 +205,39 @@ export interface MembershipOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
+       *   display name: 'OntologyVerificationState'
        */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrganizationName'
+       *   display name: 'ReceiptId'
        */
-      organizationName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,22 +250,28 @@ export interface MembershipOrganization extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MembershipOrganization';
+    rid: 'ri.Isic949Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MembershipOrganization = {
+export const Isic949Receipt = {
   type: 'object',
-  apiName: 'MembershipOrganization',
+  apiName: 'Isic949Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MembershipOrganization',
+    rid: 'ri.Isic949Receipt',
   },
-} satisfies MembershipOrganization & { internalDoNotUseMetadata: { rid: string } } as MembershipOrganization;
+} satisfies Isic949Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic949Receipt;
